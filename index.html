@@ -12,15 +12,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <!--REPO-->
-<link rel="canonical" href="__SITE_URL__">
+<link rel="canonical" href="https://foldrawer.github.io/foldrawer/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Foldrawer — генератор складных ящиков для 3D-печати">
 <meta property="og:description" content="Задайте размер корпуса и сетку ящиков — получите STL-файлы. Складные ящики печатаются плоским листом и экономят пластик.">
-<meta property="og:url" content="__SITE_URL__">
-<meta property="og:image" content="__SITE_URL__assets/og.png">
+<meta property="og:url" content="https://foldrawer.github.io/foldrawer/">
+<meta property="og:image" content="https://foldrawer.github.io/foldrawer/assets/og.png">
 <meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Foldrawer","alternateName":"Foldrawer — foldable drawer cabinet generator","url":"__SITE_URL__","image":"__SITE_URL__assets/og.png","description":"Free online parametric STL generator for modular cabinets with foldable, plastic-saving drawers for 3D printing. Бесплатный онлайн-генератор STL для модульных корпусов со складными ящиками.","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","browserRequirements":"JavaScript and WebGL","inLanguage":["ru","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Claude (Anthropic)","url":"https://www.anthropic.com"},"license":"https://opensource.org/licenses/MIT","isBasedOn":"https://www.thingiverse.com/thing:7162949","keywords":"foldable drawer generator, parametric STL generator, drawer organizer, resistor storage, save filament, 3D printing"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Foldrawer","alternateName":"Foldrawer — foldable drawer cabinet generator","url":"https://foldrawer.github.io/foldrawer/","image":"https://foldrawer.github.io/foldrawer/assets/og.png","description":"Free online parametric STL generator for modular cabinets with foldable, plastic-saving drawers for 3D printing. Бесплатный онлайн-генератор STL для модульных корпусов со складными ящиками.","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","browserRequirements":"JavaScript and WebGL","inLanguage":["ru","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Claude (Anthropic)","url":"https://www.anthropic.com"},"license":"https://opensource.org/licenses/MIT","isBasedOn":"https://www.thingiverse.com/thing:7162949","keywords":"foldable drawer generator, parametric STL generator, drawer organizer, resistor storage, save filament, 3D printing"}</script>
 <!--/REPO-->
 <style>
 :root{--desk:#008080;--taskbar-h:30px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -55,7 +55,7 @@ button:focus-visible{outline:1px dotted #000;outline-offset:-4px}
 .tools{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;justify-content:center}
 .ed-wrap{background:#808080;padding:10px;display:flex;justify-content:center;overflow:auto}
 #ed{position:relative;background:#404040;touch-action:none;user-select:none;cursor:crosshair;flex:none}
-#ed div{position:absolute;background:#c0c0c0;display:flex;align-items:center;justify-content:center;font-size:11px;pointer-events:none;overflow:hidden;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080}
+#ed div{text-align:center;line-height:1.2;position:absolute;background:#c0c0c0;display:flex;align-items:center;justify-content:center;font-size:11px;pointer-events:none;overflow:hidden;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080}
 #ed div.bad:not(.on){background:#ffc2c2}
 #ed div.on{background:#000080;color:#fff;box-shadow:inset 1px 1px #5a5aff}
 .status{display:flex;gap:3px;margin-top:8px}
@@ -91,9 +91,9 @@ th{background:#c0c0c0;font-weight:normal;box-shadow:inset -1px -1px #808080,inse
    <label>Корпус, ширина<input id="cw" type="number" value="200"></label>
    <label>Корпус, высота<input id="ch" type="number" value="100"></label>
    <label>Корпус, глубина<input id="dp" type="number" value="100"></label>
-   <label>Стенка корпуса<input id="wl" type="number" value="1.6" step="0.1"></label>
+   <label>Стенка корпуса<input id="wl" type="number" value="1.6" step="0.1"></label><label>Отверстия в задней стенке, Ø мм (0 — нет)<input id="ho_d" type="number" value="4.5" step="0.1" min="0" max="8"></label>
    <label>Зазор ящика<input id="cl" type="number" value="0.3" step="0.05"></label>
-   <label style="grid-column:1/3">Тип ящика<select id="dt"><option value="fold">Складной ящик (печатается плоским листом)</option><option value="tray">Обычный ящик (печатается целиком)</option></select></label><label style="grid-column:1/3"><input type="checkbox" id="fb" checked style="width:auto;margin:0 4px 0 0;box-shadow:none;vertical-align:middle">Умная замена: обычный ящик, если складной не помещается</label><div class="hint" style="grid-column:1/3;margin:0">Если складной ящик не влезает на стол, мы напечатаем вместо него обычный, с точно такой же ручкой.</div><label>Толщина стенок обычного ящика<input id="tw" type="number" value="1.2" step="0.1" min="0.8"></label><label>Толщина панели ящика<input id="pt" type="number" value="0.4" step="0.05" min="0.2"></label><label>Толщина шарнира<input id="hn" type="number" value="0.2" step="0.05" min="0.1"></label><label>Толщина торцов<input id="te" type="number" value="1" step="0.1" min="0.4"></label><label>Зазор паза замка<input id="sc" type="number" value="0.2" step="0.05" min="0"></label><label style="grid-column:1/3">Облегчение внутренних стенок: <b id="liv"></b>%<input id="li" type="range" min="0" max="85" value="0" style="box-shadow:none;background:none"></label><label style="grid-column:1/3">Облегчение внешних стенок: <b id="lov"></b>%<input id="lo" type="range" min="0" max="85" value="0" style="box-shadow:none;background:none"></label><label style="grid-column:1/3">Облегчение задней стенки: <b id="lbv"></b>%<input id="lb" type="range" min="0" max="85" value="25" style="box-shadow:none;background:none"></label><div class="hint" style="grid-column:1/3;margin:0">Окна в стенках экономят пластик. 0% — стенки сплошные, чем больше значение, тем крупнее окна. Стенка со стороны соединителя остаётся сплошной, а в задней стенке проёмы с отверстиями M4 обходятся без окон.</div></div></div></div>
+   <label style="grid-column:1/3">Тип ящика<select id="dt"><option value="fold">Складной ящик (печатается плоским листом)</option><option value="tray">Обычный ящик (печатается целиком)</option></select></label><label style="grid-column:1/3"><input type="checkbox" id="fb" checked style="width:auto;margin:0 4px 0 0;box-shadow:none;vertical-align:middle">Умная замена: обычный ящик, если складной не помещается</label><div class="hint" style="grid-column:1/3;margin:0">Если складной ящик не влезает на стол, мы напечатаем вместо него обычный, с точно такой же ручкой.</div><label>Толщина стенок обычного ящика<input id="tw" type="number" value="1.2" step="0.1" min="0.8"></label><label>Толщина панели ящика<input id="pt" type="number" value="0.4" step="0.05" min="0.2"></label><label>Толщина шарнира<input id="hn" type="number" value="0.2" step="0.05" min="0.1"></label><label>Толщина торцов<input id="te" type="number" value="0.4" step="0.1" min="0.4"></label><label>Зазор паза замка<input id="sc" type="number" value="0.2" step="0.05" min="0"></label><label style="grid-column:1/3">Облегчение внутренних стенок: <b id="liv"></b>%<input id="li" type="range" min="0" max="85" value="0" style="box-shadow:none;background:none"></label><label style="grid-column:1/3">Облегчение внешних стенок: <b id="lov"></b>%<input id="lo" type="range" min="0" max="85" value="0" style="box-shadow:none;background:none"></label><label style="grid-column:1/3">Облегчение задней стенки: <b id="lbv"></b>%<input id="lb" type="range" min="0" max="85" value="25" style="box-shadow:none;background:none"></label><div class="hint" style="grid-column:1/3;margin:0">Окна в стенках экономят пластик. 0% — стенки сплошные, чем больше значение, тем крупнее окна. Стенка со стороны соединителя остаётся сплошной, а в задней стенке проёмы с отверстиями под винты обходятся без окон.</div></div></div></div>
   <div class="win"><div class="tb"><span>Редактор ручки</span></div><div class="bd">
    <label style="display:block"><input type="checkbox" id="h_on" checked style="width:auto;margin:0 4px 0 0;box-shadow:none;vertical-align:middle">Ручка на передней стенке</label>
    <div class="g" style="margin-top:6px">
@@ -117,25 +117,27 @@ th{background:#c0c0c0;font-weight:normal;box-shadow:inset -1px -1px #808080,inse
     <button id="mg">Объединить</button><button id="sp">Разделить</button><button id="rs">Сбросить</button></div>
    <div class="ed-wrap sunk"><div id="ed"></div></div>
    <div class="hint">Выделите мышкой или пальцем несколько ячеек и нажмите «Объединить» — получится один большой ящик. Кнопка «Разделить» вернёт обычные ячейки.</div>
-   <fieldset style="margin-top:8px"><legend>Соединители: Т-пазы под ключ</legend><label style="display:inline-block;margin-right:10px"><input type="checkbox" class="cs" value="l"  style="width:auto;margin:0 3px 0 0;box-shadow:none;vertical-align:middle">Слева</label><label style="display:inline-block;margin-right:10px"><input type="checkbox" class="cs" value="r" checked style="width:auto;margin:0 3px 0 0;box-shadow:none;vertical-align:middle">Справа</label><label style="display:inline-block;margin-right:10px"><input type="checkbox" class="cs" value="t"  style="width:auto;margin:0 3px 0 0;box-shadow:none;vertical-align:middle">Сверху</label><label style="display:inline-block;margin-right:10px"><input type="checkbox" class="cs" value="b"  style="width:auto;margin:0 3px 0 0;box-shadow:none;vertical-align:middle">Снизу</label><div class="g" style="margin-top:6px"><label>Пазов на сторону<input id="cn" type="number" min="1" max="4" value="2"></label><label>Длина ключа, мм (по умолчанию 60% глубины)<input id="kl" type="number" min="5" value="60" oninput="klAuto=false"></label></div><div class="hint">Т-пазы позволяют соединять корпуса друг с другом. Они вырезаются внутри заданных размеров: стенка на этой стороне толще на 2,5 мм, а ячейки чуть уже. Оранжевые метки на схеме показывают, где будут пазы. Корпуса стыкуются сторонами с пазами, а ключи печатаются стоя.</div></fieldset><div class="status"><div id="s1"></div><div id="s2"></div></div>
+   <fieldset style="margin-top:8px"><legend>Соединители: Т-пазы под ключ</legend><label style="display:inline-block;margin-right:10px"><input type="checkbox" class="cs" value="l"  style="width:auto;margin:0 3px 0 0;box-shadow:none;vertical-align:middle">Слева</label><label style="display:inline-block;margin-right:10px"><input type="checkbox" class="cs" value="r" checked style="width:auto;margin:0 3px 0 0;box-shadow:none;vertical-align:middle">Справа</label><label style="display:inline-block;margin-right:10px"><input type="checkbox" class="cs" value="t"  style="width:auto;margin:0 3px 0 0;box-shadow:none;vertical-align:middle">Сверху</label><label style="display:inline-block;margin-right:10px"><input type="checkbox" class="cs" value="b"  style="width:auto;margin:0 3px 0 0;box-shadow:none;vertical-align:middle">Снизу</label><div class="g" style="margin-top:6px"><label>Пазов на сторону<input id="cn" type="number" min="1" max="4" value="2"></label><label>Длина ключа, мм (по умолчанию 60% глубины)<input id="kl" type="number" min="5" value="60" oninput="klAuto=false"></label></div><div class="hint">Т-пазы позволяют соединять корпуса друг с другом. Они вырезаются внутри заданных размеров: стенка на этой стороне толще на 2,5 мм, а ячейки чуть уже. Оранжевые метки на схеме показывают, где будут пазы. Корпуса стыкуются сторонами с пазами, а ключи печатаются стоя.</div></fieldset><div class="hint" id="edleg" style="margin:6px 0 0"></div>
+   <div class="status"><div id="s1"></div><div id="s2"></div></div>
   </div></div>
   <div class="win"><div class="tb"><span>Предпросмотр модели</span></div><div class="bd">
    <div id="view" class="sunk"></div>
    <div class="g" style="grid-template-columns:1fr auto;margin-top:6px;align-items:end"><label>Что показывать<select id="psel"></select></label><button id="reset">Сбросить вид</button></div>
    <div class="g" style="grid-template-columns:1fr;margin-top:6px"><label id="pullw">Выдвинуть ящики<input id="pull" type="range" min="0" max="60" value="25" style="box-shadow:none;background:none"></label>
-    <label id="foldw" style="display:none">Сложить: <b id="fv">100</b>%<input id="fold" type="range" min="0" max="100" value="100" style="box-shadow:none;background:none"></label></div>
+    <label id="foldw" style="display:none">Шаг складывания: <b id="fv">6.0</b> из 6<input id="fold" type="range" min="0" max="600" value="600" step="5" style="box-shadow:none;background:none"></label></div>
    <div class="hint" id="phint"></div>
   </div></div>
   <div class="win"><div class="tb"><span>Экспорт</span></div><div class="bd">
    <div class="sav" id="sav"></div><table id="tbl"></table><button id="dl"><b>Скачать ZIP</b></button><div id="msg" class="hint"></div>
    <div class="hint" id="artnote" style="display:none">Здесь .stl нельзя сохранить напрямую, поэтому каждый файл приходит в своём маленьком ZIP-архиве.</div>
-   <div class="hint">Совет по печати: складной ящик печатается плоским листом — панели по умолчанию 0,4 мм (2 слоя), шарниры 0,2 мм (1 слой), торцы 1 мм. Лучше всего подходит PETG, а первый слой печатайте без брима. Размеры ящиков мы считаем сами по размеру ячейки корпуса.</div></div></div>
+   <div class="hint">Совет по печати: складной ящик печатается плоским листом — панели по умолчанию 0,4 мм (2 слоя), шарниры 0,2 мм (1 слой), торцы 0,4 мм. Лучше всего подходит PETG, а первый слой печатайте без брима. Размеры ящиков мы считаем сами по размеру ячейки корпуса.</div></div></div>
  </div>
 </div>
 <footer class="top foot"><div class="win"><div class="tb"><span>О проекте</span></div><div class="bd">
 <p>Foldrawer — параметрический генератор складных ящиков и корпусов для FDM 3D-печати: тонкие живые шарниры, самозащёлкивающиеся двойные стенки, Т-пазы для соединения корпусов и экономия пластика. Всё считается прямо в браузере, никакие данные не отправляются на сервер.</p>
 <p>Автор идеи складных ящиков — Reavenk: <a href="https://www.thingiverse.com/thing:7162949" target="_blank" rel="noopener">оригинальная модель на Thingiverse</a> · <a href="https://www.thingiverse.com/Reavenk/designs" target="_blank" rel="noopener">все работы автора</a>.</p>
-<p>Создано искусственным интеллектом Claude (Anthropic) вместе с владельцем репозитория. Лицензия MIT.<!--REPO--> <a href="__REPO_URL__">Исходный код на GitHub</a><!--/REPO--></p>
+<p>Создано искусственным интеллектом Claude (Anthropic) вместе с владельцем репозитория. Лицензия MIT.</p>
+<p><a href="https://github.com/foldrawer/foldrawer" target="_blank" rel="noopener">Исходный код на GitHub</a> — github.com/foldrawer/foldrawer</p>
 </div></div></footer>
 <noscript><p>Для работы генератора Foldrawer нужен JavaScript. / Foldrawer needs JavaScript to run.</p></noscript>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -145,7 +147,7 @@ th{background:#c0c0c0;font-weight:normal;box-shadow:inset -1px -1px #808080,inse
 const $=id=>document.getElementById(id),num=id=>parseFloat($(id).value)||0,nzv=()=>parseFloat((document.querySelector("input[name=nzr]:checked")||{}).value)||.4;
 
 let LANG="ru";
-const EN={"Автор идеи складных ящиков — Reavenk:":"The idea of foldable drawers comes from Reavenk:","оригинальная модель на Thingiverse":"original model on Thingiverse","все работы автора":"all designs by the author","Foldrawer":"Foldrawer","Foldrawer — генератор складных ящиков для 3D-печати":"Foldrawer — foldable drawer generator for 3D printing","Бесплатный онлайн-генератор STL-файлов для модульных корпусов с выдвижными ящиками: органайзеры для резисторов, SMD-компонентов, винтиков и другой мелочи. Вы задаёте размер корпуса и сетку ящиков, а Foldrawer сам рассчитывает ящики под него и проверяет, поместятся ли детали на стол вашего принтера.":"A free online STL generator for modular cabinets with pull-out drawers: organizers for resistors, SMD components, screws and other small parts. You set the cabinet size and the drawer grid, and Foldrawer works out the drawers to fit and checks that every part fits your printer bed.","Складные ящики печатаются плоским листом толщиной всего 0,4 мм и защёлкиваются без клея — это экономит пластик и время печати.":"Foldable drawers are printed as a flat sheet only 0.4 mm thick and snap together without glue, which saves plastic and print time.","О проекте":"About","Foldrawer — параметрический генератор складных ящиков и корпусов для FDM 3D-печати: тонкие живые шарниры, самозащёлкивающиеся двойные стенки, Т-пазы для соединения корпусов и экономия пластика. Всё считается прямо в браузере, никакие данные не отправляются на сервер.":"Foldrawer is a parametric generator of foldable drawers and cabinets for FDM 3D printing: thin living hinges, self-locking double walls, T-slots for joining cabinets and plastic savings. Everything is calculated right in your browser; no data is sent to any server.","Создано искусственным интеллектом Claude (Anthropic) вместе с владельцем репозитория. Лицензия MIT.":"Created by the AI Claude (Anthropic) together with the repository owner. MIT license.","Исходный код на GitHub":"Source code on GitHub","Материал (для расчёта массы)":"Material (for the weight estimate)","Толщина стенок обычного ящика":"Plain drawer wall thickness","Редактор ручки":"Handle editor","Ручка на передней стенке":"Handle on the front wall","Отступ основания от краёв, мм":"Base inset from the edges, mm","Конец ручки, % от основания":"Handle tip, % of the base","Вынос ручки, мм":"Handle depth, mm","Толщина ручки, мм":"Handle thickness, mm","Вылет зацепа, мм":"Hook reach, mm","Высота зацепа, мм":"Hook height, mm","Значения по умолчанию":"Reset to defaults","Подберите форму ручки под свои пальцы. Все значения ограничены разумными пределами, чтобы ручка оставалась прочной и хорошо печаталась.":"Shape the handle to suit your fingers. All values are limited to sensible ranges so the handle stays strong and prints well.","Здесь .stl нельзя сохранить напрямую, поэтому каждый файл приходит в своём маленьком ZIP-архиве.":"Plain .stl files can’t be saved directly here, so each file arrives in its own small ZIP archive.","Для ящика {0}: основание {1} мм, конец {2} мм, вынос {3} мм, толщина {4} мм, зацеп {5}×{6} мм.":"For drawer {0}: base {1} mm, tip {2} mm, depth {3} mm, thickness {4} mm, hook {5}×{6} mm.","Значения ограничены разумными пределами.":"Values were limited to sensible ranges.","Ручка выключена.":"The handle is off.","Корпус ≈ {0} г, ящики ≈ {1} г, всего ≈ {2} г ({3}).":"Cabinet ≈ {0} g, drawers ≈ {1} g, total ≈ {2} g ({3}).","Экономия пластика: складные ящики весят ≈ {0} г вместо ≈ {1} г при обычной печати — это на ≈ {2} г ({3}%) меньше.":"Plastic savings: the foldable drawers weigh ≈ {0} g instead of ≈ {1} g when printed the plain way, which is ≈ {2} g ({3}%) less.","Сейчас все ящики печатаются обычным способом. Складные сэкономили бы ≈ {0} г ({1}%).":"All drawers are being printed the plain way right now. Foldable ones would save ≈ {0} g ({1}%).",
+const EN={"Отверстия в задней стенке, Ø мм (0 — нет)":"Back wall holes, Ø mm (0 = none)","Задняя стенка: отверстий Ø{0} мм: {1}, головка винта до 3 мм; окон в стенке: {2}":"Back wall: holes Ø{0} mm: {1}, screw head up to 3 mm; wall windows: {2}","Задняя стенка: без отверстий; окон в стенке: {0}":"Back wall: no holes; wall windows: {0}","Диаметр ограничен допустимым.":"The diameter was limited to the allowed range.","мм":"mm","После объединения: {0}×{1} — ящик {2}×{3} мм, проём {4}×{5} мм.":"After merging: {0}×{1} — drawer {2}×{3} mm, opening {4}×{5} mm.","Выделено: {0}×{1} — ящик {2}×{3} мм, проём {4}×{5} мм.":"Selected: {0}×{1} — drawer {2}×{3} mm, opening {4}×{5} mm.","Выделите ячейки, чтобы увидеть размер ящика.":"Select cells to see the drawer size.","Ящик {0}×{1}: {2}×{3} мм":"Drawer {0}×{1}: {2}×{3} mm","Размеры ящиков (ширина×высота), мм: {0}":"Drawer sizes (width×height), mm: {0}"," — глубина слишком мала для замка":" — the depth is too small for the lock","Шаг 0 из 6. Плоский лист в том виде, как он печатается: ручка внизу («юг»).":"Step 0 of 6. The flat sheet as it is printed: the handle is at the bottom (“south”).","Шаг 1 из 6. Переверните лист вдоль длинной оси на 180°: ручка окажется снизу.":"Step 1 of 6. Flip the sheet over along its long axis by 180°: the handle ends up underneath.","Шаг 2 из 6. Поднимите торец с ручкой и задний торец.":"Step 2 of 6. Raise the end with the handle and the rear end.","Шаг 3 из 6. Поднимите боковые стенки (зелёные).":"Step 3 of 6. Raise the side walls (green).","Шаг 4 из 6. Загните «крылья» торцов к боковым стенкам.":"Step 4 of 6. Fold the end “wings” against the side walls.","Шаг 5 из 6. Отогните бирюзовую часть боковых стенок наружу вниз.":"Step 5 of 6. Bend the turquoise part of the side walls outward and down.","Шаг 6 из 6. Подогните розовую часть под «крылья»: выступы крыльев и розовой части войдут в прорези между зелёной и бирюзовой частями. Готово!":"Step 6 of 6. Tuck the pink part under the “wings”: the tabs of the wings and of the pink part go into the slots between the green and turquoise parts. Done!","Цвета: зелёный — стенки и торцы, оранжевый — «крылья», бирюзовый — наружный слой, розовый — подгибаемая часть, фиолетовый — перемычка с прорезями. Складка в середине розовой части нужна для удобства подгибания.":"Colors: green — walls and ends, orange — “wings”, turquoise — outer layer, pink — the part that tucks in, purple — the bridge with the slots. The crease in the middle of the pink part makes it easier to tuck.","из 6":"of 6","Автор идеи складных ящиков — Reavenk:":"The idea of foldable drawers comes from Reavenk:","оригинальная модель на Thingiverse":"original model on Thingiverse","все работы автора":"all designs by the author","Foldrawer":"Foldrawer","Foldrawer — генератор складных ящиков для 3D-печати":"Foldrawer — foldable drawer generator for 3D printing","Бесплатный онлайн-генератор STL-файлов для модульных корпусов с выдвижными ящиками: органайзеры для резисторов, SMD-компонентов, винтиков и другой мелочи. Вы задаёте размер корпуса и сетку ящиков, а Foldrawer сам рассчитывает ящики под него и проверяет, поместятся ли детали на стол вашего принтера.":"A free online STL generator for modular cabinets with pull-out drawers: organizers for resistors, SMD components, screws and other small parts. You set the cabinet size and the drawer grid, and Foldrawer works out the drawers to fit and checks that every part fits your printer bed.","Складные ящики печатаются плоским листом толщиной всего 0,4 мм и защёлкиваются без клея — это экономит пластик и время печати.":"Foldable drawers are printed as a flat sheet only 0.4 mm thick and snap together without glue, which saves plastic and print time.","О проекте":"About","Foldrawer — параметрический генератор складных ящиков и корпусов для FDM 3D-печати: тонкие живые шарниры, самозащёлкивающиеся двойные стенки, Т-пазы для соединения корпусов и экономия пластика. Всё считается прямо в браузере, никакие данные не отправляются на сервер.":"Foldrawer is a parametric generator of foldable drawers and cabinets for FDM 3D printing: thin living hinges, self-locking double walls, T-slots for joining cabinets and plastic savings. Everything is calculated right in your browser; no data is sent to any server.","Создано искусственным интеллектом Claude (Anthropic) вместе с владельцем репозитория. Лицензия MIT.":"Created by the AI Claude (Anthropic) together with the repository owner. MIT license.","Исходный код на GitHub":"Source code on GitHub","Материал (для расчёта массы)":"Material (for the weight estimate)","Толщина стенок обычного ящика":"Plain drawer wall thickness","Редактор ручки":"Handle editor","Ручка на передней стенке":"Handle on the front wall","Отступ основания от краёв, мм":"Base inset from the edges, mm","Конец ручки, % от основания":"Handle tip, % of the base","Вынос ручки, мм":"Handle depth, mm","Толщина ручки, мм":"Handle thickness, mm","Вылет зацепа, мм":"Hook reach, mm","Высота зацепа, мм":"Hook height, mm","Значения по умолчанию":"Reset to defaults","Подберите форму ручки под свои пальцы. Все значения ограничены разумными пределами, чтобы ручка оставалась прочной и хорошо печаталась.":"Shape the handle to suit your fingers. All values are limited to sensible ranges so the handle stays strong and prints well.","Здесь .stl нельзя сохранить напрямую, поэтому каждый файл приходит в своём маленьком ZIP-архиве.":"Plain .stl files can’t be saved directly here, so each file arrives in its own small ZIP archive.","Для ящика {0}: основание {1} мм, конец {2} мм, вынос {3} мм, толщина {4} мм, зацеп {5}×{6} мм.":"For drawer {0}: base {1} mm, tip {2} mm, depth {3} mm, thickness {4} mm, hook {5}×{6} mm.","Значения ограничены разумными пределами.":"Values were limited to sensible ranges.","Ручка выключена.":"The handle is off.","Складные ящики весят ≈ {0} г вместо ≈ {1} г при обычной печати — это на ≈ {2} г ({3}%) меньше.":"Foldable drawers weigh ≈ {0} g instead of ≈ {1} g when printed the plain way, which is ≈ {2} g ({3}%) less.","Сейчас все ящики печатаются обычным способом. Складные сэкономили бы ≈ {0} г ({1}%).":"All drawers are being printed the plain way right now. Foldable ones would save ≈ {0} g ({1}%).",
 "Шаг 1 — Настройка принтера":"Step 1 — Printer setup",
 "Модель": "Model",
 "Другой (350×350×350)": "Other (350×350×350)",
@@ -173,7 +175,7 @@ const EN={"Автор идеи складных ящиков — Reavenk:":"The 
 "Облегчение внутренних стенок:": "Inner wall lightening:",
 "Облегчение внешних стенок:": "Outer wall lightening:",
 "Облегчение задней стенки:": "Back wall lightening:",
-"Окна в стенках экономят пластик. 0% — стенки сплошные, чем больше значение, тем крупнее окна. Стенка со стороны соединителя остаётся сплошной, а в задней стенке проёмы с отверстиями M4 обходятся без окон.":"Windows in the walls save plastic. 0% keeps the walls solid; the higher the value, the larger the windows. The wall on the connector side stays solid, and back wall openings with M4 holes get no windows.",
+"Окна в стенках экономят пластик. 0% — стенки сплошные, чем больше значение, тем крупнее окна. Стенка со стороны соединителя остаётся сплошной, а в задней стенке проёмы с отверстиями под винты обходятся без окон.": "Windows in the walls save plastic. 0% keeps the walls solid; the higher the value, the larger the windows. The wall on the connector side stays solid, and back wall openings with screw holes get no windows.",
 "Проверка печати": "Print check",
 "Шаг 3 — Корпус: нарисуйте сетку": "Step 3 — Cabinet: draw the grid",
 "+ Ряд": "+ Row",
@@ -196,10 +198,10 @@ const EN={"Автор идеи складных ящиков — Reavenk:":"The 
 "Что показывать": "What to show",
 "Сбросить вид": "Reset view",
 "Выдвинуть ящики": "Pull out drawers",
-"Сложить:": "Fold:",
+"Шаг складывания:":"Folding step:",
 "Экспорт": "Export",
 "Скачать ZIP": "Download ZIP",
-"Совет по печати: складной ящик печатается плоским листом — панели по умолчанию 0,4 мм (2 слоя), шарниры 0,2 мм (1 слой), торцы 1 мм. Лучше всего подходит PETG, а первый слой печатайте без брима. Размеры ящиков мы считаем сами по размеру ячейки корпуса.":"Printing tip: a foldable drawer is printed as a flat sheet: panels are 0.4 mm by default (2 layers), hinges 0.2 mm (1 layer), end walls 1 mm. PETG works best; print the first layer without a brim. We work out the drawer sizes ourselves from the cabinet cell size.",
+"Совет по печати: складной ящик печатается плоским листом — панели по умолчанию 0,4 мм (2 слоя), шарниры 0,2 мм (1 слой), торцы 0,4 мм. Лучше всего подходит PETG, а первый слой печатайте без брима. Размеры ящиков мы считаем сами по размеру ячейки корпуса.":"Printing tip: a foldable drawer is printed as a flat sheet: panels are 0.4 mm by default (2 layers), hinges 0.2 mm (1 layer), end walls 0.4 mm. PETG works best; print the first layer without a brim. We work out the drawer sizes ourselves from the cabinet cell size.",
 " — не помещается": " — doesn’t fit",
 " — не помещается на столе {0}×{1}×{2}. Уменьшите размеры корпуса": " — doesn’t fit on the {0}×{1}×{2} bed. Reduce the cabinet size",
 "Foldrawer — генератор складных ящиков и корпусов для 3D-печати (STL)":"Foldrawer — foldable drawer & cabinet generator for 3D printing (STL)",
@@ -233,7 +235,7 @@ const EN={"Автор идеи складных ящиков — Reavenk:":"The 
 "обычный, замена складного": "plain, replaces foldable",
 "развёртка": "flat sheet",
 "Так выглядит готовый корпус. Ящики показаны упрощённо, а ползунок выдвигает их.":"This is the finished cabinet. Drawers are simplified, and the slider pulls them out.",
-"Только корпус. Загляните сзади: там видны отверстия под винты M4 и окна, экономящие пластик.":"Cabinet only. Look from behind to see the M4 screw holes and the plastic-saving windows.",
+"Только корпус. Загляните сзади: там видны отверстия под винты и окна, экономящие пластик.": "Cabinet only. Look from behind to see the screw holes and the plastic-saving windows.",
 "Двигайте ползунок: 0% — плоский лист в том виде, как он печатается (внизу передней стенки видна ручка), 100% — готовый ящик. Складывание замка внутри боковых стенок показано приблизительно.":"Move the slider: 0% is the flat sheet as it is printed (the handle is visible at the bottom of the front wall), 100% is the finished drawer. The lock folding inside the side walls is approximate.",
 "Обычный ящик в том положении, в котором он печатается: дном вниз. Ручка такая же, как у складного.":"A plain drawer in its print position, floor down. The handle is the same as on the foldable drawer.",
 "Ключ печатается стоя. Он вставляется в Т-пазы двух соседних корпусов и скрепляет их.":"The key is printed standing up. It slides into the T-slots of two neighboring cabinets and holds them together."
@@ -282,8 +284,13 @@ function renderEd(){
   ed.style.width=M.W*k+"px";ed.style.height=M.H*k+"px";
   ed.innerHTML=M.ds.map(d=>{const on=sel&&inRect(d,sel),p=M.pw+M.wl,
     l=(M.wL+d.c*p)/M.W*100,t=(M.wT+d.r*(M.ph+M.wl))/M.H*100,w=(d.w*M.pw+(d.w-1)*M.wl)/M.W*100,h=(d.h*M.ph+(d.h-1)*M.wl)/M.H*100;
-    return '<div class="'+(on?"on":"")+(d.ok===false?" bad":"")+'" style="left:'+l+'%;top:'+t+'%;width:'+w+'%;height:'+h+'%">'+(d.w>1||d.h>1?d.w+"×"+d.h:"")+"</div>"}).join("")+M.sides.map(s=>{const hor=s=="l"||s=="r";return Array.from({length:M.cn},(_,i)=>{const f=(i+.5)/M.cn;
+    const ow=d.w*M.pw+(d.w-1)*M.wl,oh=d.h*M.ph+(d.h-1)*M.wl,big=ow*k>=26&&oh*k>=16,one=on&&sel.c0==d.c&&sel.r0==d.r&&sel.c1==d.c+d.w-1&&sel.r1==d.r+d.h-1, // размеры вида 2×1 видны всегда, в мм — у выделенного ящика
+      lab=big?"<span><b>"+d.w+"×"+d.h+"</b>"+(one?"<br>"+d.dw.toFixed(1)+"×"+d.dh.toFixed(1)+" "+T("мм"):"")+"</span>":"",tip=T("Ящик {0}×{1}: {2}×{3} мм",d.w,d.h,d.dw.toFixed(1),d.dh.toFixed(1));
+    return '<div title="'+tip+'" class="'+(on?"on":"")+(d.ok===false?" bad":"")+'" style="left:'+l+'%;top:'+t+'%;width:'+w+'%;height:'+h+'%">'+lab+"</div>"}).join("")+M.sides.map(s=>{const hor=s=="l"||s=="r";return Array.from({length:M.cn},(_,i)=>{const f=(i+.5)/M.cn;
     return '<div style="background:#ff8000;box-shadow:none;'+(hor?(s=="l"?"left":"right")+":0;width:5px;top:"+(1-f)*100+"%;height:14px;margin-top:-7px":(s=="t"?"top":"bottom")+":0;height:5px;left:"+f*100+"%;width:14px;margin-left:-7px")+'"></div>'}).join("")}).join("");
+  if(sel){const nc=sel.c1-sel.c0+1,nr=sel.r1-sel.r0+1,ow=nc*M.pw+(nc-1)*M.wl,oh=nr*M.ph+(nr-1)*M.wl,cl=num("cl"),cnt=M.ds.filter(d=>inRect(d,sel)).length;
+    $("edleg").textContent=T(cnt>1?"После объединения: {0}×{1} — ящик {2}×{3} мм, проём {4}×{5} мм.":"Выделено: {0}×{1} — ящик {2}×{3} мм, проём {4}×{5} мм.",nc,nr,(ow-2*cl).toFixed(1),(oh-2*cl).toFixed(1),ow.toFixed(1),oh.toFixed(1))}
+  else $("edleg").textContent=T("Выделите ячейки, чтобы увидеть размер ящика.");
 }
 // ---- геометрия: всё из непересекающихся параллелепипедов [x0,y0,z0,x1,y1,z1]
 function slots(s,n,W,H,wl,D,lo,hi){
@@ -322,8 +329,8 @@ function build(){
       if(!(n.every(v=>v!==undefined)&&n.every(v=>v===n[0])))B.push([xc(i)-wl,a,wl,xc(i),b,D])}}
   for(let r=0;r<rows;r++)for(let i=1;i<cols;i++)if(g[r][i-1]!==g[r][i])wz(xc(i)-wl,yb(r),xc(i),rt(r),ph,LI);
   // отверстия M4 в центрах угловых ячеек
-  const u=a=>[...new Set(a.map(v=>+v.toFixed(3)))],holes=[];
-  u([wL+pw/2,W-wR-pw/2]).forEach(x=>u([wB+ph/2,H-wT-ph/2]).forEach(y=>holes.push([x,y])));
+  const u=a=>[...new Set(a.map(v=>+v.toFixed(3)))],holes=[],hReq=Math.max(0,parseFloat($("ho_d").value)||0),hon=hReq>0,hd=hon?Math.min(Math.max(2,Math.min(8,Math.min(pw,ph)-3)),Math.max(2,hReq)):0,hlim=hon&&hd!==hReq; // одно поле: 0 — без отверстий, максимум 8 мм
+  if(hon)u([wL+pw/2,W-wR-pw/2]).forEach(x=>u([wB+ph/2,H-wT-ph/2]).forEach(y=>holes.push([x,y])));
   // окна в задней стенке: по одному в проёме, кроме проёмов с отверстиями M4
   const LB=num("lb"),win=[];
   if(LB>0){const sc=Math.sqrt(LB/100);ds.forEach(d=>{
@@ -339,7 +346,7 @@ function build(){
     d.boxes=[...trayPrint(d),...(handleDims(d).on?[(()=>{const h=handleDims(d),cx=dw/2,wm=(h.wB+h.wT)/2;return [cx-wm/2,L,0,cx+wm/2,L+h.dp,h.hh]})()]:[])].map(([a,b,c,e,f,g])=>[a,c,b,e,g,f]);
     const k=d.w+"x"+d.h;(groups[k]=groups[k]||{k,n:0,d}).n++;
   });
-  return {cols,rows,W,H,wt:W,ht:H,wL,wT,D,wl,B,ds,groups:Object.values(groups),pw,ph,holes,win,sides,cn,key,kn:sides.length*cn};
+  return {cols,rows,W,H,wt:W,ht:H,wL,wT,D,wl,B,ds,groups:Object.values(groups),pw,ph,holes,hon,hd,hlim,win,sides,cn,key,kn:sides.length*cn};
 }
 function tris(bs){const a=[];for(const[x0,y0,z0,x1,y1,z1]of bs){
   const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
@@ -364,20 +371,24 @@ pf.rotation.x=-Math.PI/2;fp.add(sg);pf.add(fp,pm);scene.add(grp,pf);let sp=[],ne
 function geo(bs,dx=0,dy=0,dz=0){const T=tris(bs),a=new Float32Array(T.length*3);T.forEach((v,i)=>{a[3*i]=v[0]+dx;a[3*i+1]=v[1]+dy;a[3*i+2]=v[2]+dz});
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(a,3));g.computeVertexNormals();return g}
 function plateGeo(){const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(M.W,0);s.lineTo(M.W,M.H);s.lineTo(0,M.H);s.closePath();
-  M.holes.forEach(([x,y])=>{const h=new THREE.Path();h.absarc(x,y,2.25,0,Math.PI*2,false);s.holes.push(h)});
+  M.holes.forEach(([x,y])=>{const h=new THREE.Path();h.absarc(x,y,M.hd/2,0,Math.PI*2,false);s.holes.push(h)});
   M.win.forEach(([a,b,c,d])=>{const h=new THREE.Path();h.moveTo(a,b);h.lineTo(c,b);h.lineTo(c,d);h.lineTo(a,d);h.closePath();s.holes.push(h)});
   return new THREE.ExtrudeGeometry(s,{depth:M.wl,bevelEnabled:false,curveSegments:24})}
 function size(){const w=view.clientWidth,h=view.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();if(M)renderEd()}
 new ResizeObserver(size).observe(view);addEventListener("resize",size);
 const clr=g=>{g.traverse(o=>{if(o.geometry){o.geometry.dispose();if(o.material)o.material.dispose()}});g.clear()};
 const pal=[0x4f8cff,0x34c38f,0xf5a524,0xe05d7a,0x9b7ede,0x2dc4d6],mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.7});
-function addN(n,par,pp){const g=new THREE.Group();g.position.set(n.px-pp[0],n.py-pp[1],0);par.add(g);
+function addN(n,par,pp){const pz=n.pz||0,g=new THREE.Group();g.position.set(n.px-pp[0],n.py-pp[1],pz-(pp[2]||0));par.add(g); // ось сгиба может быть смещена по толщине листа
   const mt=mat(n.col);
-  n.boxes.forEach(b=>{const m=new THREE.Mesh(new THREE.BoxGeometry(b[3]-b[0],b[4]-b[1],b[5]-b[2]),mt);m.position.set((b[0]+b[3])/2-n.px,(b[1]+b[4])/2-n.py,(b[2]+b[5])/2);g.add(m)});
-  n.polys.forEach(p=>g.add(new THREE.Mesh(polyGeo({pts:p.pts.map(q=>[q[0]-n.px,q[1]-n.py]),z:p.z}),mt)));
-  n.prs.forEach(p=>g.add(new THREE.Mesh(prismGeo(p,n.px,n.py),mt)));
-  sp.push({g,ax:n.ax,sg:n.sg,mul:n.mul});n.kids.forEach(k=>addN(k,g,[n.px,n.py]))}
-function setAngle(){const t=num("fold")/100,a=t*Math.PI/2;$("fv").textContent=num("fold");sp.forEach(p=>p.g.rotation[p.ax]=p.sg*p.mul*a);fp.rotation.x=Math.PI*t}
+  n.boxes.forEach(b=>{const m=new THREE.Mesh(new THREE.BoxGeometry(b[3]-b[0],b[4]-b[1],b[5]-b[2]),mt);m.position.set((b[0]+b[3])/2-n.px,(b[1]+b[4])/2-n.py,(b[2]+b[5])/2-pz);g.add(m)});
+  n.polys.forEach(p=>{const m=new THREE.Mesh(polyGeo({pts:p.pts.map(q=>[q[0]-n.px,q[1]-n.py]),z:p.z}),mt);m.position.z=-pz;g.add(m)});
+  n.prs.forEach(p=>g.add(new THREE.Mesh(prismGeo(p,n.px,n.py,pz),mt)));
+  sp.push({g,ax:n.ax,sg:n.sg,mul:n.mul,st:n.st||0});n.kids.forEach(k=>addN(k,g,[n.px,n.py,pz]))}
+const FOLD_STEPS=["Шаг 0 из 6. Плоский лист в том виде, как он печатается: ручка внизу («юг»).","Шаг 1 из 6. Переверните лист вдоль длинной оси на 180°: ручка окажется снизу.","Шаг 2 из 6. Поднимите торец с ручкой и задний торец.","Шаг 3 из 6. Поднимите боковые стенки (зелёные).","Шаг 4 из 6. Загните «крылья» торцов к боковым стенкам.","Шаг 5 из 6. Отогните бирюзовую часть боковых стенок наружу вниз.","Шаг 6 из 6. Подогните розовую часть под «крылья»: выступы крыльев и розовой части войдут в прорези между зелёной и бирюзовой частями. Готово!"];
+function setAngle(){const v=num("fold")/100,pr=k=>Math.min(1,Math.max(0,v-(k-1)));$("fv").textContent=v.toFixed(1);
+  sp.forEach(p=>p.g.rotation[p.ax]=p.sg*p.mul*(Math.PI/2)*pr(p.st));fp.rotation.y=Math.PI*pr(1)}
+function foldHint(){const k=Math.min(6,Math.floor(num("fold")/100+1e-9));
+  $("phint").innerHTML="<b>"+T(FOLD_STEPS[k])+"</b><br>"+T("Цвета: зелёный — стенки и торцы, оранжевый — «крылья», бирюзовый — наружный слой, розовый — подгибаемая часть, фиолетовый — перемычка с прорезями. Складка в середине розовой части нужна для удобства подгибания.")}
 function draw(){
   const ps=$("psel"),list=[["all",T("Сборка целиком")],["cab",T("Корпус")],...M.groups.map(g=>["d:"+g.k,T("Ящик")+" "+g.k+(g.mode=="fold"?"":" ("+T("обычный")+")")]),...(M.kn?[["key",T("Ключ соединителя")]]:[])];
   const sig=list.map(x=>x.join()).join("|");
@@ -390,16 +401,15 @@ function draw(){
     const pmt=mat(0x8a8f98);grp.add(new THREE.Mesh(plateGeo(),pmt),new THREE.Mesh(geo(M.B),pmt.clone()));
     if(m=="all"){const pull=num("pull"),ci={};M.groups.forEach((x,i)=>ci[x.k]=pal[i%pal.length]);
       M.ds.forEach(d=>grp.add(new THREE.Mesh(geo(d.boxes,d.x,d.y,d.z+pull),mat(ci[d.w+"x"+d.h]))));hint="Так выглядит готовый корпус. Ящики показаны упрощённо, а ползунок выдвигает их."}
-    else hint="Только корпус. Загляните сзади: там видны отверстия под винты M4 и окна, экономящие пластик.";
+    else hint="Только корпус. Загляните сзади: там видны отверстия под винты и окна, экономящие пластик.";
     cp=[M.W/2,M.H/2,M.D/2];r=Math.max(M.W,M.H,M.D);world=true;
-  }else if(g&&g.mode=="fold"){const d=g.d,S2=sheet(d);addN(S2.root,sg,[0,0]);fp.position.y=S2.fl/2;sg.position.y=-S2.fl/2;fp.visible=true;setAngle();
-    cp=[d.dw/2,d.L/2,d.dh/3];r=Math.max(d.dw,d.L)+d.dh;
-    hint="Двигайте ползунок: 0% — плоский лист в том виде, как он печатается (внизу передней стенки видна ручка), 100% — готовый ящик. Складывание замка внутри боковых стенок показано приблизительно."
+  }else if(g&&g.mode=="fold"){const d=g.d,S2=sheet(d);addN(S2.root,sg,[0,0]);fp.position.set(S2.fw/2,0,0);sg.position.set(-S2.fw/2,0,0);fp.visible=true;setAngle();
+    cp=[d.dw/2,d.L/2,d.dh/3];r=Math.max(d.dw,d.L)+d.dh;hint=null;
   }else if(g){const d=g.d;pm.add(new THREE.Mesh(geo(trayPrint(d)),mat(0x34c38f)));trayPolys(d).forEach(p=>pm.add(new THREE.Mesh(polyGeo(p),mat(0x34c38f))));cp=[d.dw/2,(d.L+7)/2,d.dh/2];r=Math.max(d.dw,d.L,d.dh);
     hint="Обычный ящик в том положении, в котором он печатается: дном вниз. Ручка такая же, как у складного."
   }else{pm.add(new THREE.Mesh(geo(M.key),mat(0xf5a524)));const k=M.key[2];cp=[k[3]/2,k[4]/2,k[5]/2];r=k[5]*1.2;
     hint="Ключ печатается стоя. Он вставляется в Т-пазы двух соседних корпусов и скрепляет их."}
-  $("pullw").style.display=m=="all"?"block":"none";$("foldw").style.display=g&&g.mode=="fold"?"block":"none";$("phint").textContent=T(hint);
+  $("pullw").style.display=m=="all"?"block":"none";$("foldw").style.display=g&&g.mode=="fold"?"block":"none";if(hint===null)foldHint();else $("phint").textContent=T(hint);
   if(needCam){if(!world)r*=.75;const c=world?new THREE.Vector3(cp[0],cp[1],cp[2]):new THREE.Vector3(cp[0],cp[2],-cp[1]);
     ctl.target.copy(c);cam.position.set(c.x+r*.7,c.y+r*(world?.5:.9),c.z+(world?r*1.6:-r*1.5));ctl.update();needCam=false}
 }
@@ -414,21 +424,21 @@ function update(){
   const cok=fit(M.wt,M.ht,bx,by)&&M.D<=bz,anyBad=M.groups.some(g=>!g.ok);
   add(cok,T("Корпус {0}×{1}×{2} мм",f(M.wt),f(M.ht),f(M.D))+(cok?"":T(" — не помещается на столе {0}×{1}×{2}. Уменьшите размеры корпуса",bx,by,bz)));
   add(M.wl>=2*nz,M.wl>=2*nz?T("Стенка {0} мм",M.wl):T("Стенка {0} мм — тоньше 2 диаметров сопла",M.wl));
-  add(true,T("Задняя стенка: отверстий M4 (Ø4,5): {0}, головка винта до 3 мм; окон в стенке: {1}",M.holes.length,M.win.length));
+  add(true,M.hon?T("Задняя стенка: отверстий Ø{0} мм: {1}, головка винта до 3 мм; окон в стенке: {2}",f(M.hd),M.holes.length,M.win.length)+(M.hlim?" "+T("Диаметр ограничен допустимым."):""):T("Задняя стенка: без отверстий; окон в стенке: {0}",M.win.length));
   if(M.sides.length)add(true,T("Т-пазы: сторон {0} × {1}, ключей {2} шт.",M.sides.length,M.cn,M.kn));
   const tt=num("pt"),hh=num("hn"),tok=tt>=nz&&hh>=.1&&hh<tt;
   add(tok,tok?T("Панель {0} мм, шарнир {1} мм",tt,hh):T("Панель {0} мм, шарнир {1} мм — панель тоньше диаметра сопла или шарнир не тоньше панели",tt,hh));
   if(M.groups.some(g=>g.mode=="fold")&&M.ds.some(d=>d.dh<10||d.dw<14||d.L<40))add(false,T("Ячейка слишком мала для складного ящика (нужно не меньше 14×10×40 мм)"));
   M.groups.forEach(g=>{const q=g.mode=="fold"?g.fd:g.td,kind=g.mode=="fold"?T("развёртка"):(g.fallback?T("обычный, замена складного"):T("обычный"));
-    add(g.ok,T("Ящик {0} ({1}): {2}×{3}×{4} мм, {5} шт.",g.k,kind,f(q[0]),f(q[1]),f(q[2]),g.n)+(g.ok?"":T(" — не помещается")))});
+    add(g.ok,T("Ящик {0} ({1}): {2}×{3}×{4} мм, {5} шт.",g.k,kind,f(q[0]),f(q[1]),f(q[2]),g.n)+(g.ok?"":(g.mode=="fold"&&!g.lockOk?T(" — глубина слишком мала для замка"):T(" — не помещается"))))});
   $("chk").innerHTML=out.join("");
   $("s1").textContent=T("Сетка {0}×{1}, ящиков: {2}, ячейка {3}×{4}",S.cols,S.rows,M.ds.length,M.pw.toFixed(1),M.ph.toFixed(1));
   $("s2").innerHTML='<span class="'+(cok?"okc":"badc")+'">'+(cok?T("Корпус помещается"):T("Корпус не помещается"))+"</span>"+(anyBad?' <span class="badc">'+T("Ящик не помещается!")+"</span>":"");
   handleUI();
-  const dens=num("mat")||1.24,gm=v=>v/1000*dens,vc=volT(trisOf(M.B,plateGeo()));let vf=0,vp=0,va=0;
+  const dens=num("mat")||1.24,gm=v=>v/1000*dens;let vf=0,vp=0,va=0;
   M.groups.forEach(g=>{const S=sheet(g.d),fv=volT(trisOf(S.all,[...S.pl.map(polyGeo),...S.pr.map(p=>prismGeo(p,0,0))])),pv=volT(trisOf(trayPrint(g.d),trayPolys(g.d).map(polyGeo)));vf+=fv*g.n;vp+=pv*g.n;va+=(g.mode=="fold"?fv:pv)*g.n});
-  const mn=$("mat").options[$("mat").selectedIndex].text,sv=vp-va;
-  $("sav").innerHTML="<p>"+T("Корпус ≈ {0} г, ящики ≈ {1} г, всего ≈ {2} г ({3}).",gm(vc).toFixed(0),gm(va).toFixed(0),gm(vc+va).toFixed(0),mn)+"</p><p><b>"+(sv>.05/dens*1000?T("Экономия пластика: складные ящики весят ≈ {0} г вместо ≈ {1} г при обычной печати — это на ≈ {2} г ({3}%) меньше.",gm(va).toFixed(0),gm(vp).toFixed(0),gm(sv).toFixed(0),(sv/vp*100).toFixed(0)):T("Сейчас все ящики печатаются обычным способом. Складные сэкономили бы ≈ {0} г ({1}%).",gm(vp-vf).toFixed(0),((vp-vf)/vp*100).toFixed(0)))+"</b></p>";
+  const sv=vp-va;
+  $("sav").innerHTML="<p>"+(sv>.05/dens*1000?T("Складные ящики весят ≈ {0} г вместо ≈ {1} г при обычной печати — это на ≈ {2} г ({3}%) меньше.",gm(va).toFixed(0),gm(vp).toFixed(0),gm(sv).toFixed(0),(sv/vp*100).toFixed(0)):T("Сейчас все ящики печатаются обычным способом. Складные сэкономили бы ≈ {0} г ({1}%).",gm(vp-vf).toFixed(0),((vp-vf)/vp*100).toFixed(0)))+"</p>";
   M.files=[{n:"cabinet.stl",p:"cabinet.stl",c:1,mk:()=>stl(M.B,"cabinet",plateGeo())}]
     .concat(M.groups.map(g=>{const nm="drawer_"+g.k+(g.mode=="fold"?"":"_plain")+"_x"+g.n+".stl";return {n:nm,p:"drawers/"+nm,c:g.n,mk:()=>g.mode=="fold"?sheetSTL(g.d,g.k):stl(trayPrint(g.d),"drawer "+g.k,trayPolys(g.d).map(polyGeo))}}),
     M.kn?[{n:"connector_key_x"+M.kn+".stl",p:"connectors/connector_key_x"+M.kn+".stl",c:M.kn,mk:()=>stl(M.key,"key")}]:[]);
@@ -436,7 +446,7 @@ function update(){
   draw();if(first){size();first=false}
 }
 $("pre").onchange=e=>{const v=e.target.value.split(",");$("bx").value=v[0];$("by").value=v[1];$("bz").value=v[2];update()};
-document.querySelectorAll("input").forEach(e=>e.addEventListener("input",()=>e.id=="fold"?setAngle():update()));
+document.querySelectorAll("input").forEach(e=>e.addEventListener("input",()=>e.id=="fold"?(setAngle(),foldHint()):update()));
 document.querySelectorAll("select").forEach(e=>e.addEventListener("change",update));
 $("kl").onchange=()=>{if($("kl").value.trim()===""){klAuto=true;lastDp=null;update()}};
 $("reset").onclick=()=>{needCam=true;draw()};
@@ -452,43 +462,47 @@ $("dl").onclick=async()=>{
 };
 // ---- развёртка ящика: плоский лист из панелей, шарниров, ушек и выступов (координаты как при печати)
 function sheet(d){
-  // геометрия по присланному STL: пол, двойные боковые стенки с замком, торцы с ушками, ручка на передней стенке
-  const T=num("pt")||.4,th=num("hn")||.2,hw=Math.max(.4,nzv()||.4),Te=num("te")||1,sc=num("sc"),tw=5,
-    H=d.dh,s=H/12,U=2.5*T,cap=2*T,tl=3*T,fw=d.dw-4*T-2*hw,fl=d.L-2*(hw+Te),
-    p2=.5833*H,p3=.279*H,p4=.2625*H,sd=Math.max(p2+tw/2+1,.2063*fl),cs=[sd,fl-sd],hf=tw/2+sc;
-  const nd=(px,py,ax,sg,mul,col,boxes,polys,kids,prs)=>({px,py,ax,sg,mul,col,boxes:boxes||[],polys:polys||[],kids:kids||[],prs:prs||[]});
+  // развёртка по присланному STL: пол, двойные боковые стенки с замком, торцы с «крыльями», ручка внизу передней стенки
+  const T=num("pt")||.4,th=num("hn")||.2,hw=Math.max(.4,nzv()||.4),Te=num("te")||.4,sc=num("sc"),tw=5,
+    H=d.dh,U=2.5*T,cap=2*T,tl=3*T,fw=d.dw-4*T-2*hw,fl=d.L-2*(hw+Te),
+    p2=.5833*H,p3=.279*H,p4=.2625*H,
+    sdLo=p2+tw/2,sdHi=fl/2-tw/2-.6,lockOk=sdLo<=sdHi, // розовые выступы внутри своей части, а «крылья» двух торцов не должны накладываться друг на друга
+    sd=lockOk?Math.min(sdHi,Math.max(sdLo,.2063*fl)):sdLo,EL=sd+tw/2,rise=2*T,cs=[sd,fl-sd],hf=tw/2+sc; // EL — длина «крыла», rise — высота его выступа
+  const nd=(px,py,ax,sg,mul,col,boxes,polys,kids,prs)=>({px,py,ax,sg,mul,col,boxes:boxes||[],polys:polys||[],kids:kids||[],prs:prs||[],st:0});
+  const stp=(n,k)=>{n.st=k;return n}; // номер шага складывания, на котором узел поворачивается
   const side=m=>{
     const o=m>0?fw:0,sg=m>0?1:-1,a1=hw,a2=a1+H,a3=a2+hw,a4=a3+cap,a5=a4+hw,a6=a5+p2,a7=a6+U,a8=a7+p3,a9=a8+hw,a10=a9+p4;
     const bx=(c,e,y0,y1,z)=>[Math.min(o+m*c,o+m*e),y0,0,Math.max(o+m*c,o+m*e),y1,z],px=(c,e)=>o+m*(c+e)/2,arc=[];
     for(let k=0;k<=8;k++){const t=k/8*Math.PI/2;arc.push([o+m*a5+m*p2*Math.sin(t),p2-p2*Math.cos(t)])}
     for(let k=0;k<=8;k++){const t=k/8*Math.PI/2;arc.push([o+m*a5+m*p2*Math.cos(t),fl-p2+p2*Math.sin(t)])}
     const cp=[[0,cs[0]-hf],[cs[0]+hf,cs[1]-hf],[cs[1]+hf,fl]].map(([y0,y1])=>bx(a3,a4,y0,y1,T));
-    const k4=nd(px(a8,a9),0,"y",sg,0,0xe05d7a,[bx(a8,a9,p2,fl-p2,th),bx(a9,a10,p2,fl-p2,T),...cs.map(c=>bx(a10,a10+tl,c-tw/2,c+tw/2,T))]);
-    const k3=nd(px(a6,a7),0,"y",sg,2,0xe05d7a,[bx(a6,a7,p2,fl-p2,th),bx(a7,a8,p2,fl-p2,T)],[],[k4]);
-    const k2=nd(px(a4,a5),0,"y",sg,1,0x6bd0c0,[bx(a4,a5,0,fl,th)],[{pts:arc,z:T}],[k3]);
-    const kc=nd(px(a2,a3),0,"y",sg,1,0x9b7ede,[bx(a2,a3,0,fl,th),...cp],[],[k2]);
-    return nd(px(0,a1),0,"y",sg,1,0x34c38f,[bx(0,a1,0,fl,th),bx(a1,a2,0,fl,T)],[],[kc])};
+    const k4=stp(nd(px(a8,a9),0,"y",sg,0,0xe05d7a,[bx(a8,a9,p2,fl-p2,th),bx(a9,a10,p2,fl-p2,T),...cs.map(c=>bx(a10,a10+tl,c-tw/2,c+tw/2,T))]),6);
+    const k3=stp(nd(px(a6,a7),0,"y",sg,-2,0xe05d7a,[bx(a6,a7,p2,fl-p2,th),bx(a7,a8,p2,fl-p2,T)],[],[k4]),6);k3.pz=1.5*T;
+    const k2=stp(nd(px(a4,a5),0,"y",sg,-1,0x6bd0c0,[bx(a4,a5,0,fl,th)],[{pts:arc,z:T}],[k3]),5);k2.pz=T; // оси сгибов смещены по толщине, чтобы слои стояли по порядку: зелёный, розовый, «крыло», бирюзовый
+    const kc=stp(nd(px(a2,a3),0,"y",sg,-1,0x9b7ede,[bx(a2,a3,0,fl,th),...cp],[],[k2]),5);
+    return stp(nd(px(0,a1),0,"y",sg,1,0x34c38f,[bx(0,a1,0,fl,th),bx(a1,a2,0,fl,T)],[],[kc]),3)};
   const endw=front=>{
     const yh0=front?fl:-hw,ya=front?fl+hw:-hw-H,yb=ya+H,ys=r=>front?ya+r:-hw-r,xl=-(hw+T),xr=fw+hw+T;
     const ears=[1,0].map(rt=>{const xh=rt?xr:xl-hw,ex=r=>rt?xr+hw+r:xl-hw-r;
-      const pts=[[0,0],[0,H],[12*s,H],[12*s,H+.8*s],[17*s,H+.8*s],[17*s,5*s],[7*s,5*s]].map(([a,b])=>[ex(a),ys(b)]);
-      return nd(xh+hw/2,ya,"y",rt?1:-1,1,0xf5a524,[[xh,ya,0,xh+hw,yb,th]],[{pts,z:T}])});
+      // «крыло»: основание у торца, нижний край поднят на высоту бирюзовой части, на конце выступ для прорези
+      const pts=[[0,0],[0,H],[EL-tw,H],[EL-tw,H+rise],[EL,H+rise],[EL,H-p2],[p2,H-p2]].map(([a,b])=>[ex(a),ys(b)]);
+      return stp(nd(xh+hw/2,ya,"y",rt?1:-1,1,0xf5a524,[[xh,ya,0,xh+hw,yb,th]],[{pts,z:T}]),4)});
     const hd=handleDims(d),cx=fw/2, // ручка внизу передней стенки: равнобедренная трапеция в плане + зацеп на конце
       hnd=front&&hd.on?[{ax:"y",pts:[[Te,cx-hd.wB/2],[Te+hd.dp,cx-hd.wT/2],[Te+hd.dp,cx+hd.wT/2],[Te,cx+hd.wB/2]],y0:ya,y1:ya+hd.hh},
         ...(hd.ov>.05?[{ax:"y",pts:[[Te+hd.dp,cx-hd.wT/2],[Te+hd.dp+hd.ov,cx-hd.wT/2],[Te+hd.dp+hd.ov,cx+hd.wT/2],[Te+hd.dp,cx+hd.wT/2]],y0:ya,y1:ya+hd.hh+hd.hk}]:[])]:[];
-    return nd(0,yh0+hw/2,"x",front?-1:1,1,0x34c38f,[[-hw,yh0,0,fw+hw,yh0+hw,th],[xl,ya,0,xr,yb,Te]],[],ears,hnd)};
+    return stp(nd(0,yh0+hw/2,"x",front?-1:1,1,0x34c38f,[[-hw,yh0,0,fw+hw,yh0+hw,th],[xl,ya,0,xr,yb,Te]],[],ears,hnd),2)};
   const root=nd(0,0,"y",0,0,0x4f8cff,[[0,0,0,fw,fl,T]],[],[side(1),side(-1),endw(1),endw(0)]);
   const all=[],pl=[],pr=[];(function w(n){all.push(...n.boxes);pl.push(...n.polys);pr.push(...n.prs);n.kids.forEach(w)})(root);
-  return {root,all,pl,pr,fw,fl}}
+  return {root,all,pl,pr,fw,fl,ok:lockOk,minFl:2*p2+2*tw+.6}}
 const bb=S=>{const xs=[],ys=[];let zm=0;S.all.forEach(b=>{xs.push(b[0],b[3]);ys.push(b[1],b[4]);zm=Math.max(zm,b[5])});
   S.pl.forEach(p=>{p.pts.forEach(q=>{xs.push(q[0]);ys.push(q[1])});zm=Math.max(zm,p.z)});
   (S.pr||[]).forEach(p=>{if(p.ax=="y"){p.pts.forEach(q=>{xs.push(q[1]);zm=Math.max(zm,q[0])});ys.push(p.y0,p.y1)}else{xs.push(p.x0,p.x1);p.pts.forEach(q=>{ys.push(q[0]);zm=Math.max(zm,q[1])})}});
   return[Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys),zm]};
 const polyGeo=p=>new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map(q=>new THREE.Vector2(q[0],q[1]))),{depth:p.z,bevelEnabled:false});
-const prismGeo=(p,ox,oy)=>{
-  if(p.ax=="y"){const g=new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map(q=>new THREE.Vector2(q[0],q[1]-ox))),{depth:p.y1-p.y0,bevelEnabled:false}); // контур (z,x), выдавливание по y
+const prismGeo=(p,ox,oy,oz=0)=>{
+  if(p.ax=="y"){const g=new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map(q=>new THREE.Vector2(q[0]-oz,q[1]-ox))),{depth:p.y1-p.y0,bevelEnabled:false}); // контур (z,x), выдавливание по y
     g.applyMatrix4(new THREE.Matrix4().set(0,1,0,0, 0,0,1,p.y0-oy, 1,0,0,0, 0,0,0,1));return g}
-  const g=new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map(q=>new THREE.Vector2(q[0]-oy,q[1]))),{depth:p.x1-p.x0,bevelEnabled:false});
+  const g=new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map(q=>new THREE.Vector2(q[0]-oy,q[1]-oz))),{depth:p.x1-p.x0,bevelEnabled:false});
   g.applyMatrix4(new THREE.Matrix4().set(0,0,1,p.x0-ox, 1,0,0,0, 0,1,0,0, 0,0,0,1));return g};
 const sheetSTL=(d,k)=>{const S=sheet(d);return stl(S.all,"drawer "+k,[...S.pl.map(polyGeo),...S.pr.map(p=>prismGeo(p,0,0))])};
 // ---- обычный ящик (с той же передней стенкой, что у складного) и выбор варианта печати
@@ -499,7 +513,7 @@ function handleDims(d){ // параметры из редактора ручки
     ov=cl(g("h_o",2.12),0,4),hk=ov>0?cl(g("h_k",.7),0,3):0;
   return {on,wB,wT,dp,ov,hh,hk,lim}}
 function trayPrint(d){ // ящик в положении печати: x — ширина, y — длина, z — высота; ручка внизу
-  const Te=num("te")||1,ts=Math.max(num("tw")||1.2,2*nzv()),dw=d.dw,L=d.L,H=d.dh,hd=handleDims(d),cx=dw/2;
+  const Te=num("te")||.4,ts=Math.max(num("tw")||1.2,2*nzv()),dw=d.dw,L=d.L,H=d.dh,hd=handleDims(d),cx=dw/2;
   return [[0,0,0,dw,L,ts],[0,0,ts,ts,L,H],[dw-ts,0,ts,dw,L,H],[ts,0,ts,dw-ts,ts,H],[ts,L-Te,ts,dw-ts,L,H],...(hd.on&&hd.ov>.05?[[cx-hd.wT/2,L+hd.dp,0,cx+hd.wT/2,L+hd.dp+hd.ov,hd.hh+hd.hk]]:[])]}
 function trayPolys(d){const hd=handleDims(d),L=d.L,cx=d.dw/2;
   return !hd.on?[]:[{pts:[[cx-hd.wB/2,L],[cx-hd.wT/2,L+hd.dp],[cx+hd.wT/2,L+hd.dp],[cx+hd.wB/2,L]],z:hd.hh}]}
@@ -512,8 +526,8 @@ function handleUI(){
   $("hnote").textContent=hd.on?T("Для ящика {0}: основание {1} мм, конец {2} мм, вынос {3} мм, толщина {4} мм, зацеп {5}×{6} мм.",k,f(hd.wB),f(hd.wT),f(hd.dp),f(hd.hh),f(hd.ov),f(hd.hk))+(hd.lim?" "+T("Значения ограничены разумными пределами."):""):T("Ручка выключена.")}
 function assess(){
   const bx=num("bx"),by=num("by"),bz=num("bz"),want=$("dt").value!="tray",fb=$("fb").checked,okf=q=>fit(q[0],q[1],bx,by)&&q[2]<=bz;
-  M.groups.forEach(g=>{const d=g.d;g.fd=bb(sheet(d));g.td=bb({all:trayPrint(d),pl:trayPolys(d)});
-    const ff=okf(g.fd),tf=okf(g.td);
+  M.groups.forEach(g=>{const d=g.d;const S2=sheet(d);g.lockOk=S2.ok;g.minFl=S2.minFl;g.fd=bb(S2);g.td=bb({all:trayPrint(d),pl:trayPolys(d)});
+    const ff=okf(g.fd)&&g.lockOk,tf=okf(g.td);
     g.mode=!want?"tray":(ff||!(fb&&tf)?"fold":"tray");g.fallback=want&&g.mode=="tray";g.ok=g.mode=="fold"?ff:tf});
   M.ds.forEach(d=>{d.ok=M.groups.find(g=>g.k==d.w+"x"+d.h).ok})}
 const ART=typeof claude!=="undefined"&&!!claude&&typeof claude.use==="function"; // внутри claude.ai сохранение идёт через его API, на GitHub Pages — обычная загрузка

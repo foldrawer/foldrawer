@@ -21,11 +21,11 @@
 ### Возможности
 
 - **Размер корпуса абсолютный.** Ширина, высота и глубина — это итоговый внешний размер, ящики считаются внутри него (удобно, когда корпус ставится в нишу).
-- **Графический редактор сетки:** добавляйте ряды и колонки, объединяйте ячейки в большие ящики, подсвечивается всё, что не помещается на стол.
+- **Графический редактор сетки:** добавляйте ряды и колонки, объединяйте ячейки в большие ящики (на ящиках видно «2×1», «3×2» и т. д.), при выделении показывается размер ящика, а всё, что не помещается на стол, подсвечивается.
 - **Складной или обычный ящик.** Если складной не помещается на стол, включите «умную замену»: напечатается обычный ящик с такой же ручкой.
 - **Редактор ручки:** форма трапеции с зацепом, все параметры ограничены разумными пределами.
 - **Т-пазы и ключи** для соединения корпусов друг с другом с любой стороны; длина ключа по умолчанию — 60% глубины корпуса, округлённая вниз до кратного 5 мм.
-- **Отверстия M4** в задней стенке для крепления, окна и «лесенки» в стенках для экономии пластика.
+- **Отверстия для крепления** в задней стенке: диаметр от 0 до 8 мм одним полем (0 — без отверстий), окна и «лесенки» в стенках для экономии пластика.
 - **Проверка печати:** размер стола, диаметр сопла (0,4 / 0,6 / 0,8), толщины стенок и шарниров.
 - **Расчёт массы пластика** (PLA, PETG, ABS) и экономии от складных ящиков.
 - **3D-предпросмотр** каждой детали отдельно, включая складывание ящика.
@@ -54,6 +54,18 @@
 4. Посмотрите каждую деталь в **предпросмотре**, настройте ручку, проверьте раздел «Проверка печати».
 5. Нажмите **«Скачать ZIP»** или скачайте нужный STL по отдельности.
 
+### Как сложить ящик
+
+1. Печатайте лист плашмя, ручкой («югом») к себе.
+2. Переверните лист вдоль длинной оси на 180°: ручка окажется снизу.
+3. Поднимите торец с ручкой и задний торец.
+4. Поднимите боковые стенки (зелёные).
+5. Загните «крылья» торцов к боковым стенкам.
+6. Отогните бирюзовую часть боковых стенок наружу вниз.
+7. Подогните розовую часть под «крылья»: выступы крыльев и розовой части войдут в прорези между зелёной и бирюзовой частями. Складка в середине розовой части нужна для удобства подгибания.
+
+В предпросмотре генератора эти шаги можно прокрутить ползунком «Шаг складывания».
+
 ### Советы по печати
 
 - Складные ящики лучше печатать из **PETG** (PLA на тонких шарнирах может трескаться при складывании).
@@ -67,12 +79,11 @@
 
 **GitHub Pages:**
 
-1. Создайте репозиторий (например, `foldrawer`) и загрузите в него все файлы этого проекта (`git push` или «Add file → Upload files» на сайте GitHub).
-2. В репозитории откройте **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Перейдите на вкладку **Actions** и дождитесь завершения «Deploy to GitHub Pages». Сайт появится по адресу `https://ВАШ-ЛОГИН.github.io/foldrawer/`.
-4. Для лучшего поиска: в блоке **About** репозитория укажите описание и этот адрес сайта, добавьте темы (topics): `3d-printing`, `stl-generator`, `parametric`, `drawer-organizer`, `foldable`, `filament-saving`, `resistor-storage`, `fdm`, `threejs`.
+1. Загрузите все файлы проекта в репозиторий [`foldrawer/foldrawer`](https://github.com/foldrawer/foldrawer) (`git push` или «Add file → Upload files»).
+2. Откройте **Settings → Pages → Build and deployment → Source: GitHub Actions** и дождитесь завершения «Deploy to GitHub Pages» во вкладке **Actions**. Сайт: <https://foldrawer.github.io/foldrawer/>.
+3. Для лучшего поиска: в блоке **About** репозитория укажите описание и адрес сайта, добавьте темы (topics): `3d-printing`, `stl-generator`, `parametric`, `drawer-organizer`, `foldable`, `filament-saving`, `resistor-storage`, `fdm`, `threejs`.
 
-Workflow сам подставит адреса сайта и репозитория в `index.html`, `robots.txt` и `sitemap.xml`. Если публикуете без Actions, запустите `./tools/set-urls.sh ВАШ-ЛОГИН foldrawer`.
+Адреса сайта и репозитория прописаны в `index.html`, `robots.txt` и `sitemap.xml`. Если переименуете репозиторий или аккаунт, замените в этих файлах `foldrawer.github.io/foldrawer` и `github.com/foldrawer/foldrawer`.
 
 ### Авторство и лицензия
 
@@ -95,11 +106,11 @@ A foldable drawer is printed as a **flat sheet only 0.4 mm thick** (2 layers) on
 ### Features
 
 - **Absolute cabinet size.** Width, height and depth are the final outer dimensions; the drawers are calculated inside them (handy for niches).
-- **Visual grid editor:** add rows and columns, merge cells into big drawers; anything that does not fit the bed is highlighted.
+- **Visual grid editor:** add rows and columns, merge cells into big drawers (each shows “2×1”, “3×2”, etc.), select cells to see the drawer size, and anything that does not fit the bed is highlighted.
 - **Foldable or plain drawers.** If a foldable drawer does not fit the bed, turn on the smart fallback: a plain drawer with the same handle is printed instead.
 - **Handle editor:** a trapezoid with a hook; every value is limited to sensible ranges.
 - **T-slots and keys** to join cabinets on any side; the key length defaults to 60% of the cabinet depth, rounded down to a multiple of 5 mm.
-- **M4 holes** in the back wall for mounting, plus windows and ladder-style walls to save plastic.
+- **Mounting holes** in the back wall: diameter from 0 to 8 mm in a single field (0 = no holes), plus windows and ladder-style walls to save plastic.
 - **Print check:** bed size, nozzle diameter (0.4 / 0.6 / 0.8), wall and hinge thickness.
 - **Plastic weight estimate** (PLA, PETG, ABS) and the savings from foldable drawers.
 - **3D preview** of every part separately, including the drawer folding.
@@ -128,6 +139,18 @@ How to read it: against a plain drawer with the thinnest possible 2-perimeter wa
 4. Check every part in the **preview**, tune the handle, and read the “Print check” list.
 5. Press **“Download ZIP”**, or download any STL on its own.
 
+### How to fold a drawer
+
+1. Print the sheet flat, with the handle (“south”) towards you.
+2. Flip the sheet over along its long axis by 180°: the handle ends up underneath.
+3. Raise the end with the handle and the rear end.
+4. Raise the side walls (green).
+5. Fold the end “wings” against the side walls.
+6. Bend the turquoise part of the side walls outward and down.
+7. Tuck the pink part under the “wings”: the tabs of the wings and of the pink part go into the slots between the green and turquoise parts. The crease in the middle of the pink part makes tucking easier.
+
+You can play these steps back with the “Folding step” slider in the generator’s preview.
+
 ### Printing tips
 
 - Print foldable drawers in **PETG** (PLA on thin hinges can crack when folded).
@@ -141,12 +164,11 @@ The generator is a single `index.html` with no build step. Open it in a browser 
 
 **GitHub Pages:**
 
-1. Create a repository (for example `foldrawer`) and upload all files of this project (`git push` or “Add file → Upload files” on GitHub).
-2. Open **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Go to the **Actions** tab and wait for “Deploy to GitHub Pages” to finish. The site appears at `https://YOUR-USERNAME.github.io/foldrawer/`.
-4. For better discoverability: fill in the repository **About** box with a description and the site URL, and add topics: `3d-printing`, `stl-generator`, `parametric`, `drawer-organizer`, `foldable`, `filament-saving`, `resistor-storage`, `fdm`, `threejs`.
+1. Upload all project files to the [`foldrawer/foldrawer`](https://github.com/foldrawer/foldrawer) repository (`git push` or “Add file → Upload files”).
+2. Open **Settings → Pages → Build and deployment → Source: GitHub Actions** and wait for “Deploy to GitHub Pages” to finish in the **Actions** tab. The site: <https://foldrawer.github.io/foldrawer/>.
+3. For better discoverability: fill in the repository **About** box with a description and the site URL, and add topics: `3d-printing`, `stl-generator`, `parametric`, `drawer-organizer`, `foldable`, `filament-saving`, `resistor-storage`, `fdm`, `threejs`.
 
-The workflow fills in the site and repository URLs in `index.html`, `robots.txt` and `sitemap.xml` for you. If you publish without Actions, run `./tools/set-urls.sh YOUR-USERNAME foldrawer`.
+The site and repository URLs are written into `index.html`, `robots.txt` and `sitemap.xml`. If you rename the repository or the account, replace `foldrawer.github.io/foldrawer` and `github.com/foldrawer/foldrawer` in those files.
 
 ### Authorship and license
 
