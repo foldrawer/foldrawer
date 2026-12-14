@@ -1,5 +1,8 @@
 # Foldrawer — foldable drawer & cabinet generator for 3D printing
 
+
+[![Website](https://img.shields.io/badge/Website-foldrawer.github.io-blue?style=flat-square&logo=google-chrome&logoColor=white)](https://foldrawer.github.io/foldrawer/)
+
 [Русский](#русский) · [English](#english)
 
 ![Foldrawer screenshot](assets/screenshot.png)
