@@ -149,7 +149,6 @@ You can play these steps back with the “Folding step” slider in the generato
 
 
 
-The site and repository URLs are written into `index.html`, `robots.txt` and `sitemap.xml`. If you rename the repository or the account, replace `foldrawer.github.io/foldrawer` and `github.com/foldrawer/foldrawer` in those files.
 
 ### Authorship and license
 
