@@ -56,7 +56,7 @@
 
 ### Как сложить ящик
 
-1. Печатайте лист плашмя, ручкой («югом») к себе.
+1. Печатайте лист плашмя, ручкой к себе.
 2. Переверните лист вдоль длинной оси на 180°: ручка окажется снизу.
 3. Поднимите торец с ручкой и задний торец.
 4. Поднимите боковые стенки (зелёные).
@@ -130,7 +130,7 @@ How to read it: against a plain drawer with the thinnest possible 2-perimeter wa
 
 ### How to fold a drawer
 
-1. Print the sheet flat, with the handle (“south”) towards you.
+1. Print the sheet flat, with the handle towards you.
 2. Flip the sheet over along its long axis by 180°: the handle ends up underneath.
 3. Raise the end with the handle and the rear end.
 4. Raise the side walls (green).
