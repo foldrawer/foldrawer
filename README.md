@@ -21,7 +21,7 @@
 ### Возможности
 
 - **Размер корпуса абсолютный.** Ширина, высота и глубина — это итоговый внешний размер, ящики считаются внутри него (удобно, когда корпус ставится в нишу).
-- **Графический редактор сетки:** добавляйте ряды и колонки, объединяйте ячейки в большие ящики (на ящиках видно «2×1», «3×2» и т. д.), при выделении показывается размер ящика, а всё, что не помещается на стол, подсвечивается.
+- **Графический редактор сетки:** добавляйте ряды и колонки, объединяйте ячейки в большие ящики (на объединённых ящиках видно «2×1», «3×2» и т. д.), при выделении показывается размер ящика, а всё, что не помещается на стол, подсвечивается.
 - **Складной или обычный ящик.** Если складной не помещается на стол, включите «умную замену»: напечатается обычный ящик с такой же ручкой.
 - **Редактор ручки:** форма трапеции с зацепом, все параметры ограничены разумными пределами.
 - **Т-пазы и ключи** для соединения корпусов друг с другом с любой стороны; длина ключа по умолчанию — 60% глубины корпуса, округлённая вниз до кратного 5 мм.
@@ -73,17 +73,6 @@
 - Корпус печатается задней стенкой на столе, ящики — плоскими листами, ключи соединителей — стоя.
 - Если сомневаетесь, сначала напечатайте один ящик 1×1 и проверьте, как он складывается.
 
-### Запуск и публикация
-
-Генератор — один файл `index.html` без сборки. Откройте его в браузере или разместите на любом статическом хостинге.
-
-**GitHub Pages:**
-
-1. Загрузите все файлы проекта в репозиторий [`foldrawer/foldrawer`](https://github.com/foldrawer/foldrawer) (`git push` или «Add file → Upload files»).
-2. Откройте **Settings → Pages → Build and deployment → Source: GitHub Actions** и дождитесь завершения «Deploy to GitHub Pages» во вкладке **Actions**. Сайт: <https://foldrawer.github.io/foldrawer/>.
-3. Для лучшего поиска: в блоке **About** репозитория укажите описание и адрес сайта, добавьте темы (topics): `3d-printing`, `stl-generator`, `parametric`, `drawer-organizer`, `foldable`, `filament-saving`, `resistor-storage`, `fdm`, `threejs`.
-
-Адреса сайта и репозитория прописаны в `index.html`, `robots.txt` и `sitemap.xml`. Если переименуете репозиторий или аккаунт, замените в этих файлах `foldrawer.github.io/foldrawer` и `github.com/foldrawer/foldrawer`.
 
 ### Авторство и лицензия
 
@@ -106,7 +95,7 @@ A foldable drawer is printed as a **flat sheet only 0.4 mm thick** (2 layers) on
 ### Features
 
 - **Absolute cabinet size.** Width, height and depth are the final outer dimensions; the drawers are calculated inside them (handy for niches).
-- **Visual grid editor:** add rows and columns, merge cells into big drawers (each shows “2×1”, “3×2”, etc.), select cells to see the drawer size, and anything that does not fit the bed is highlighted.
+- **Visual grid editor:** add rows and columns, merge cells into big drawers (merged drawers show “2×1”, “3×2”, etc.), select cells to see the drawer size, and anything that does not fit the bed is highlighted.
 - **Foldable or plain drawers.** If a foldable drawer does not fit the bed, turn on the smart fallback: a plain drawer with the same handle is printed instead.
 - **Handle editor:** a trapezoid with a hook; every value is limited to sensible ranges.
 - **T-slots and keys** to join cabinets on any side; the key length defaults to 60% of the cabinet depth, rounded down to a multiple of 5 mm.
@@ -158,15 +147,7 @@ You can play these steps back with the “Folding step” slider in the generato
 - The cabinet is printed back wall down, drawers as flat sheets, connector keys standing up.
 - If in doubt, print a single 1×1 drawer first to see how it folds.
 
-### Run and publish
 
-The generator is a single `index.html` with no build step. Open it in a browser or put it on any static host.
-
-**GitHub Pages:**
-
-1. Upload all project files to the [`foldrawer/foldrawer`](https://github.com/foldrawer/foldrawer) repository (`git push` or “Add file → Upload files”).
-2. Open **Settings → Pages → Build and deployment → Source: GitHub Actions** and wait for “Deploy to GitHub Pages” to finish in the **Actions** tab. The site: <https://foldrawer.github.io/foldrawer/>.
-3. For better discoverability: fill in the repository **About** box with a description and the site URL, and add topics: `3d-printing`, `stl-generator`, `parametric`, `drawer-organizer`, `foldable`, `filament-saving`, `resistor-storage`, `fdm`, `threejs`.
 
 The site and repository URLs are written into `index.html`, `robots.txt` and `sitemap.xml`. If you rename the repository or the account, replace `foldrawer.github.io/foldrawer` and `github.com/foldrawer/foldrawer` in those files.
 

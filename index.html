@@ -285,7 +285,7 @@ function renderEd(){
   ed.innerHTML=M.ds.map(d=>{const on=sel&&inRect(d,sel),p=M.pw+M.wl,
     l=(M.wL+d.c*p)/M.W*100,t=(M.wT+d.r*(M.ph+M.wl))/M.H*100,w=(d.w*M.pw+(d.w-1)*M.wl)/M.W*100,h=(d.h*M.ph+(d.h-1)*M.wl)/M.H*100;
     const ow=d.w*M.pw+(d.w-1)*M.wl,oh=d.h*M.ph+(d.h-1)*M.wl,big=ow*k>=26&&oh*k>=16,one=on&&sel.c0==d.c&&sel.r0==d.r&&sel.c1==d.c+d.w-1&&sel.r1==d.r+d.h-1, // размеры вида 2×1 видны всегда, в мм — у выделенного ящика
-      lab=big?"<span><b>"+d.w+"×"+d.h+"</b>"+(one?"<br>"+d.dw.toFixed(1)+"×"+d.dh.toFixed(1)+" "+T("мм"):"")+"</span>":"",tip=T("Ящик {0}×{1}: {2}×{3} мм",d.w,d.h,d.dw.toFixed(1),d.dh.toFixed(1));
+      mg=d.w>1||d.h>1,lab=big&&(mg||one)?"<span>"+(mg?d.w+"×"+d.h+(one?"<br>":""):"")+(one?d.dw.toFixed(1)+"×"+d.dh.toFixed(1)+" "+T("мм"):"")+"</span>":"",tip=T("Ящик {0}×{1}: {2}×{3} мм",d.w,d.h,d.dw.toFixed(1),d.dh.toFixed(1));
     return '<div title="'+tip+'" class="'+(on?"on":"")+(d.ok===false?" bad":"")+'" style="left:'+l+'%;top:'+t+'%;width:'+w+'%;height:'+h+'%">'+lab+"</div>"}).join("")+M.sides.map(s=>{const hor=s=="l"||s=="r";return Array.from({length:M.cn},(_,i)=>{const f=(i+.5)/M.cn;
     return '<div style="background:#ff8000;box-shadow:none;'+(hor?(s=="l"?"left":"right")+":0;width:5px;top:"+(1-f)*100+"%;height:14px;margin-top:-7px":(s=="t"?"top":"bottom")+":0;height:5px;left:"+f*100+"%;width:14px;margin-left:-7px")+'"></div>'}).join("")}).join("");
   if(sel){const nc=sel.c1-sel.c0+1,nr=sel.r1-sel.r0+1,ow=nc*M.pw+(nc-1)*M.wl,oh=nr*M.ph+(nr-1)*M.wl,cl=num("cl"),cnt=M.ds.filter(d=>inRect(d,sel)).length;
